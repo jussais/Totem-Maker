@@ -40,8 +40,12 @@
     }
 
     @keyframes float {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-35px); }
+      0%, 100% {
+        transform: translateY(0px);
+      }
+      50% {
+        transform: translateY(-35px);
+      }
     }
 
     .wrapper {
@@ -64,7 +68,8 @@
       }
     }
 
-    .card, .side-card {
+    .card,
+    .side-card {
       padding: 35px;
       border-radius: 28px;
       background: rgba(255, 255, 255, 0.09);
@@ -248,7 +253,8 @@
         font-size: 34px;
       }
 
-      .card, .side-card {
+      .card,
+      .side-card {
         padding: 25px;
       }
     }
@@ -295,7 +301,7 @@
       </div>
 
       <footer>
-        Works for replacing the Totem of Undying texture.
+        Replaces the Totem of Undying texture.
       </footer>
     </div>
 
@@ -325,7 +331,7 @@
       </div>
 
       <div class="tip">
-        For sounds, use short effects. Long songs or huge files can make the pack slow or annoying.
+        For best sound results, use a short OGG Vorbis file.
       </div>
     </div>
   </div>
@@ -354,6 +360,7 @@
     async function makePack() {
       const packNameInput = document.getElementById("packName");
       const packName = packNameInput.value.trim() || "Custom Totem Pack";
+
       const imageFile = imageInput.files[0];
       const soundFile = soundInput.files[0];
 
@@ -388,23 +395,15 @@
         imageFile
       );
 
+      /*
+        This replaces the vanilla totem pop sound directly.
+        The user does not have to make folders manually.
+        The website puts the file here inside the ZIP:
+        assets/minecraft/sounds/item/totem/use.ogg
+      */
       if (soundFile) {
-        const soundsJson = {
-          "item.totem.use": {
-            replace: true,
-            sounds: [
-              {
-                name: "custom/totem_pop",
-                stream: false
-              }
-            ]
-          }
-        };
-
-        zip.file("assets/minecraft/sounds.json", JSON.stringify(soundsJson, null, 2));
-
         zip.file(
-          "assets/minecraft/sounds/custom/totem_pop.ogg",
+          "assets/minecraft/sounds/item/totem/use.ogg",
           soundFile
         );
       }
